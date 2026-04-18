@@ -30,7 +30,7 @@ namespace WhiteLagoon.Infrastructure.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<DateTime?>("CreatedDate")
+                    b.Property<DateTime?>("Created_Date")
                         .HasColumnType("datetime2");
 
                     b.Property<string>("Description")
@@ -52,7 +52,7 @@ namespace WhiteLagoon.Infrastructure.Migrations
                     b.Property<int>("Sqft")
                         .HasColumnType("int");
 
-                    b.Property<DateTime?>("UpdatedDate")
+                    b.Property<DateTime?>("Updated_Date")
                         .HasColumnType("datetime2");
 
                     b.HasKey("Id");
