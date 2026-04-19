@@ -20,9 +20,7 @@
         <table class="table table-bordered table-striped">
             <thead>
                 <tr>
-                    <th>
-                        Villa Name
-                    </th>
+                    <th>Villa Name</th>
                     <th>Villa Number</th>
                     <th>Speical Details</th>
                     <th></th>
@@ -32,7 +30,7 @@
                 @foreach (var obj in Model)
                 {
                     <tr>
-                        <td>@obj.VillaId</td>
+                        <td>@obj.Villa.Name</td>
                         <td>@obj.Villa_Number</td>
                         <td>@obj.SpecialDetails</td>
                         <td>
