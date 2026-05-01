@@ -44,7 +44,7 @@ namespace WhiteLagoon.Infrastructure.Migrations
 
                     b.HasIndex("VillaId");
 
-                    b.ToTable("Amenity");
+                    b.ToTable("Amenities");
 
                     b.HasData(
                         new
