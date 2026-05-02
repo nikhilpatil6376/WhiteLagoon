@@ -45,6 +45,11 @@ namespace WhiteLagoon.Web.Controllers
             return RedirectToAction("Index", "Home");
         }
 
+        public IActionResult AccessDenied()
+        {
+            return View();
+        }
+
         public IActionResult Register(string returnUrl = null)
         {
             returnUrl ??= Url.Content("~/");
@@ -104,7 +109,11 @@ namespace WhiteLagoon.Web.Controllers
                     }
                     else
                     {
-                        return LocalRedirect(registerVM.RedirectUrl);
+                        if (registerVM.Role == SD.Role_Admin)
+                        {
+                            return LocalRedirect(registerVM.RedirectUrl);
+                        }
+                        return RedirectToAction("AccessDenied");
                     }
                 }
 
