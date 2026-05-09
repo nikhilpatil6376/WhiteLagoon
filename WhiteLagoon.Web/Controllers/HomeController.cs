@@ -5,6 +5,7 @@ using System.ComponentModel;
 using WhiteLagoon.Application.Common.Interfaces;
 using WhiteLagoon.Application.Common.Utility;
 using WhiteLagoon.Web.ViewModels;
+using ListType = Syncfusion.Presentation.ListType;
 
 namespace WhiteLagoon.Web.Controllers
 {
