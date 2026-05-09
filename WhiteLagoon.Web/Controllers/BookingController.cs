@@ -1,5 +1,4 @@
 ﻿using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Components.RenderTree;
 using Microsoft.AspNetCore.Mvc;
 using Stripe.Checkout;
 using Syncfusion.DocIO;
@@ -273,6 +272,7 @@ namespace WhiteLagoon.Web.Controllers
 
             document.Replace("<ADDTABLEHERE>", bodyPart, false, false);
 
+            using DocIORenderer renderer = new();
             MemoryStream stream = new();
             if (downloadType == "word")
             {
