@@ -74,7 +74,7 @@ namespace WhiteLagoon.Web.Controllers
             int bookingsByNewCustomer = customerWithOneBooking.Count();
             int bookingsByReturningCustomer = totalBookings.Count() - bookingsByNewCustomer;
 
-            PieChartVM pieChartVM = new()
+            PieChartDto pieChartVM = new()
             {
                 Labels = new string[] { "New Customer Bookings", "Returning Customer Bookings" },
                 Series = new decimal[] { bookingsByNewCustomer, bookingsByReturningCustomer }
@@ -139,7 +139,7 @@ namespace WhiteLagoon.Web.Controllers
                 },
             };
 
-            LineChartVM lineChartVM = new()
+            LineChartDto lineChartVM = new()
             {
                 Categories = categories,
                 Series = chartDataList
@@ -151,9 +151,9 @@ namespace WhiteLagoon.Web.Controllers
         }
 
 
-        private static RadialBarChartVM GetRadialCartDataModel(int totalCount, double currentMonthCount, double prevMonthCount)
+        private static RadialBarChartDto GetRadialCartDataModel(int totalCount, double currentMonthCount, double prevMonthCount)
         {
-            RadialBarChartVM radialBarChartVM = new();
+            RadialBarChartDto radialBarChartVM = new();
 
 
             int increaseDecreaseRatio = 100;

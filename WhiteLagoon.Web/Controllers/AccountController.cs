@@ -10,18 +10,17 @@ namespace WhiteLagoon.Web.Controllers
 {
     public class AccountController : Controller
     {
-        private readonly IUnitOfWork _unitOfWork;
+
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly SignInManager<ApplicationUser> _signInManager;
         private readonly RoleManager<IdentityRole> _roleManager;
 
-        public AccountController(IUnitOfWork unitOfWork,
+        public AccountController(
             UserManager<ApplicationUser> userManager,
             RoleManager<IdentityRole> roleManager,
             SignInManager<ApplicationUser> signInManager)
         {
             _roleManager = roleManager;
-            _unitOfWork = unitOfWork;
             _userManager = userManager;
             _signInManager = signInManager;
         }
@@ -76,7 +75,6 @@ namespace WhiteLagoon.Web.Controllers
         public async Task<IActionResult> Register(RegisterVM registerVM)
         {
             if (ModelState.IsValid)
-
             {
                 ApplicationUser user = new()
                 {
@@ -109,11 +107,7 @@ namespace WhiteLagoon.Web.Controllers
                     }
                     else
                     {
-                        if (registerVM.Role == SD.Role_Admin)
-                        {
-                            return LocalRedirect(registerVM.RedirectUrl);
-                        }
-                        return RedirectToAction("AccessDenied");
+                        return LocalRedirect(registerVM.RedirectUrl);
                     }
                 }
 
@@ -122,7 +116,6 @@ namespace WhiteLagoon.Web.Controllers
                     ModelState.AddModelError("", error.Description);
                 }
             }
-
             registerVM.RoleList = _roleManager.Roles.Select(x => new SelectListItem
             {
                 Text = x.Name,
@@ -145,7 +138,6 @@ namespace WhiteLagoon.Web.Controllers
                 {
                     var user = await _userManager.FindByEmailAsync(loginVM.Email);
                     if (await _userManager.IsInRoleAsync(user, SD.Role_Admin))
-
                     {
                         return RedirectToAction("Index", "Dashboard");
                     }
